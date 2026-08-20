@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reethu Karna — Data & Marketing Analyst</title>
+<meta name="description" content="Reethu Karna — Data and Marketing Analyst. Dashboards, automated reporting, campaign analytics, and data-driven insights.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fffdf8;
+    --ink:#1c1330;
+    --muted:#6b6478;
+    --purple:#7c3aed;
+    --purple-dark:#5b21b6;
+    --pink:#ec4899;
+    --orange:#f97316;
+    --teal:#0d9488;
+    --yellow:#facc15;
+    --purple-soft:#f1eafe;
+    --pink-soft:#fdf0f7;
+    --orange-soft:#fff3e8;
+    --teal-soft:#e8faf6;
+    --yellow-soft:#fefae0;
+    --line:#eee7f5;
+    --card:#ffffff;
+    --radius:22px;
+    --grad:linear-gradient(90deg,var(--purple),var(--pink),var(--orange));
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:'Sora',sans-serif;letter-spacing:-0.02em;}
+  a{color:inherit;}
+  ::selection{background:var(--pink);color:#fff;}
+
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px;position:relative;}
+
+  /* decorative blobs */
+  .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;z-index:-1;pointer-events:none;}
+  .blob-1{width:380px;height:380px;background:#e9d5ff;top:-80px;right:-120px;}
+  .blob-2{width:300px;height:300px;background:#fbcfe8;top:340px;left:-160px;}
+  .blob-3{width:280px;height:280px;background:#fed7aa;top:60%;right:-140px;}
+  .blob-4{width:260px;height:260px;background:#99f6e4;top:85%;left:-120px;}
+
+  /* ---------- Nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,253,248,.85);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:920px;margin:0 auto;padding:16px 24px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .logo{font-family:'Sora',sans-serif;font-weight:800;font-size:1.1rem;text-decoration:none;}
+  .logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .nav-links{display:flex;gap:24px;list-style:none;}
+  .nav-links a{
+    text-decoration:none;font-size:.92rem;font-weight:500;color:var(--muted);
+    transition:color .2s;
+  }
+  .nav-links a:hover{color:var(--pink);}
+
+  /* ---------- Hero ---------- */
+  header{padding:80px 0 70px;display:grid;grid-template-columns:1fr 300px;gap:48px;align-items:center;}
+  .hello{
+    display:inline-flex;align-items:center;gap:10px;
+    background:var(--yellow-soft);color:#92400e;border:1.5px solid #fde68a;
+    font-weight:600;font-size:.9rem;
+    padding:8px 18px;border-radius:999px;margin-bottom:24px;
+  }
+  .hello .wave{display:inline-block;animation:wave 2.2s ease-in-out infinite;transform-origin:70% 70%;}
+  @keyframes wave{
+    0%,60%,100%{transform:rotate(0)}
+    10%{transform:rotate(16deg)}20%{transform:rotate(-8deg)}
+    30%{transform:rotate(14deg)}40%{transform:rotate(-4deg)}50%{transform:rotate(8deg)}
+  }
+  h1{font-size:clamp(2.2rem,5.4vw,3.5rem);font-weight:800;line-height:1.14;margin-bottom:20px;}
+  h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .intro{font-size:1.1rem;color:var(--muted);max-width:560px;margin-bottom:32px;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'Sora',sans-serif;font-weight:600;font-size:.95rem;
+    padding:13px 26px;border-radius:999px;text-decoration:none;
+    transition:transform .2s,box-shadow .2s,filter .2s;
+  }
+  .btn-primary{background:var(--grad);color:#fff;box-shadow:0 8px 26px rgba(236,72,153,.32);}
+  .btn-primary:hover{transform:translateY(-2px);filter:brightness(1.06);}
+  .btn-ghost{border:1.5px solid var(--line);background:var(--card);}
+  .btn-ghost:hover{border-color:var(--pink);color:var(--pink);}
+  .meta-row{
+    display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:32px;
+    font-size:.9rem;color:var(--muted);
+  }
+  .meta-row a{text-decoration:none;}
+  .meta-row a:hover{color:var(--pink);}
+  .meta-row .dot{color:var(--pink);}
+
+  /* photo — drop a file named profile.jpg next to this HTML file */
+  .photo-frame{
+    position:relative;width:280px;height:340px;justify-self:end;
+    animation:floaty 6s ease-in-out infinite;
+  }
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  .photo-frame::before{
+    content:"";position:absolute;inset:-8px;z-index:-1;
+    background:var(--grad);border-radius:34px;
+    transform:rotate(-4deg);
+  }
+  .photo-frame::after{
+    content:"✦";position:absolute;top:-26px;right:-16px;font-size:1.7rem;color:var(--orange);
+  }
+  .photo-frame img, .photo-frame .photo-placeholder{
+    width:100%;height:100%;object-fit:cover;object-position:center 62%;
+    border-radius:28px;border:5px solid #fff;
+    box-shadow:0 18px 44px rgba(28,19,48,.18);
+    display:block;
+  }
+  .photo-placeholder{
+    background:linear-gradient(160deg,var(--purple-soft),var(--pink-soft));
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    font-family:'Sora',sans-serif;color:var(--purple-dark);text-align:center;padding:20px;
+  }
+  .photo-placeholder b{font-size:3.2rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .photo-placeholder small{font-size:.78rem;color:var(--muted);font-family:'Inter',sans-serif;line-height:1.5;}
+
+  /* ---------- Sections ---------- */
+  section{padding:64px 0;border-top:1px solid var(--line);}
+  .kicker{
+    font-family:'Sora',sans-serif;font-size:.78rem;font-weight:700;
+    letter-spacing:.16em;text-transform:uppercase;
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+    margin-bottom:10px;display:inline-block;
+  }
+  h2{font-size:clamp(1.6rem,3.4vw,2.2rem);font-weight:800;margin-bottom:34px;}
+  h2 .underline{position:relative;white-space:nowrap;}
+  h2 .underline::after{
+    content:"";position:absolute;left:0;right:0;bottom:4px;height:.38em;z-index:-1;
+    background:linear-gradient(90deg,#fde68a,#fbcfe8);border-radius:4px;
+  }
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-top:8px;}
+  .stat{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px 22px;border-top:5px solid var(--purple);
+    transition:transform .2s;
+  }
+  .stat:hover{transform:translateY(-4px);}
+  .stat:nth-child(2){border-top-color:var(--pink);}
+  .stat:nth-child(3){border-top-color:var(--orange);}
+  .stat:nth-child(4){border-top-color:var(--teal);}
+  .stat b{font-family:'Sora',sans-serif;font-size:1.9rem;font-weight:800;display:block;}
+  .stat:nth-child(1) b{color:var(--purple);}
+  .stat:nth-child(2) b{color:var(--pink);}
+  .stat:nth-child(3) b{color:var(--orange);}
+  .stat:nth-child(4) b{color:var(--teal);}
+  .stat span{font-size:.87rem;color:var(--muted);}
+
+  /* experience — colorful timeline */
+  .job{
+    display:grid;grid-template-columns:180px 1fr;gap:20px;
+    padding:30px 0;border-bottom:1px dashed var(--line);
+  }
+  .job:last-child{border-bottom:none;}
+  .job-when{
+    font-size:.82rem;font-weight:600;padding:6px 14px;border-radius:999px;
+    align-self:start;justify-self:start;margin-top:2px;white-space:nowrap;
+  }
+  .c-purple{background:var(--purple-soft);color:var(--purple-dark);}
+  .c-pink{background:var(--pink-soft);color:#9d174d;}
+  .c-orange{background:var(--orange-soft);color:#9a3412;}
+  .c-teal{background:var(--teal-soft);color:#115e59;}
+  .job h3{font-size:1.12rem;font-weight:700;margin-bottom:2px;}
+  .job .org{font-weight:600;font-size:.94rem;margin-bottom:12px;display:block;}
+  .org-purple{color:var(--purple);} .org-pink{color:var(--pink);}
+  .org-orange{color:var(--orange);} .org-teal{color:var(--teal);}
+  .job ul{list-style:none;}
+  .job li{
+    position:relative;padding-left:24px;margin-bottom:9px;
+    color:#3c3547;font-size:.96rem;
+  }
+  .job li::before{content:"✦";position:absolute;left:0;font-size:.75rem;top:4px;}
+  .li-purple li::before{color:var(--purple);} .li-pink li::before{color:var(--pink);}
+  .li-orange li::before{color:var(--orange);} .li-teal li::before{color:var(--teal);}
+
+  /* skills */
+  .skill-groups{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .skill-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;transition:transform .2s,box-shadow .2s;
+  }
+  .skill-card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(28,19,48,.08);}
+  .skill-card h3{font-size:1rem;margin-bottom:14px;display:flex;align-items:center;gap:9px;}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{font-size:.8rem;font-weight:500;padding:5px 12px;border-radius:999px;}
+  .t-purple .tag{background:var(--purple-soft);color:var(--purple-dark);}
+  .t-pink .tag{background:var(--pink-soft);color:#9d174d;}
+  .t-orange .tag{background:var(--orange-soft);color:#9a3412;}
+  .t-teal .tag{background:var(--teal-soft);color:#115e59;}
+  .t-yellow .tag{background:var(--yellow-soft);color:#854d0e;}
+
+  /* hobbies */
+  .hobbies{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .hobby{
+    border-radius:var(--radius);padding:28px 22px;text-align:center;
+    border:1px solid var(--line);
+    transition:transform .25s;
+    display:flex;flex-direction:column;
+  }
+  .hobby:hover{transform:translateY(-6px) rotate(-1deg);}
+  .hobby .emoji{font-size:2.2rem;display:block;margin-bottom:10px;}
+  .hobby h3{font-size:1.05rem;margin-bottom:6px;}
+  .hobby p{font-size:.88rem;color:var(--muted);margin-bottom:16px;}
+  .hobby:nth-child(1){background:linear-gradient(160deg,var(--pink-soft),#fff);}
+  .hobby:nth-child(2){background:linear-gradient(160deg,var(--purple-soft),#fff);}
+  .hobby:nth-child(3){background:linear-gradient(160deg,var(--orange-soft),#fff);}
+
+  /* polaroid-style photo pairs inside hobby cards */
+  .hobby-pics{
+    display:flex;justify-content:center;gap:2px;margin-top:auto;
+    padding-top:6px;
+  }
+  .hobby-pics .pic{
+    width:47%;aspect-ratio:4/5;
+    background:#fff;padding:6px 6px 16px;
+    border-radius:8px;
+    box-shadow:0 8px 20px rgba(28,19,48,.14);
+    transition:transform .25s;
+  }
+  .hobby-pics .pic:first-child{transform:rotate(-5deg);}
+  .hobby-pics .pic:last-child{transform:rotate(4deg) translateY(6px);}
+  .hobby:hover .pic:first-child{transform:rotate(-7deg) scale(1.05);}
+  .hobby:hover .pic:last-child{transform:rotate(6deg) translateY(4px) scale(1.05);}
+  .hobby-pics img,.hobby-pics .pic-ph{
+    width:100%;height:100%;object-fit:cover;border-radius:4px;display:block;
+  }
+  .pic-ph{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    background:repeating-linear-gradient(45deg,#f6f1fb,#f6f1fb 8px,#fdf4f9 8px,#fdf4f9 16px);
+    font-size:.62rem;color:var(--muted);text-align:center;line-height:1.4;padding:6px;
+  }
+  .pic-ph b{font-size:1.1rem;}
+
+  /* fun facts — "a little more about me" */
+  .funfacts{margin-top:44px;}
+  .funfacts .lead{color:var(--muted);max-width:640px;margin-bottom:24px;}
+  .fact-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .fact{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px;display:flex;gap:14px;align-items:flex-start;
+    transition:transform .2s,box-shadow .2s;
+  }
+  .fact:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(28,19,48,.08);}
+  .fact .f-emoji{font-size:1.6rem;line-height:1;margin-top:3px;}
+  .fact h4{font-family:'Sora',sans-serif;font-size:.98rem;margin-bottom:4px;}
+  .fact p{font-size:.88rem;color:var(--muted);margin:0;}
+  .fact:nth-child(1){border-top:4px solid var(--pink);}
+  .fact:nth-child(2){border-top:4px solid var(--orange);}
+  .fact:nth-child(3){border-top:4px solid var(--teal);}
+  .fact:nth-child(4){border-top:4px solid var(--purple);}
+  .fun-outro{
+    margin-top:22px;padding:18px 24px;border-radius:var(--radius);
+    background:linear-gradient(90deg,var(--purple-soft),var(--pink-soft),var(--orange-soft));
+    font-style:italic;color:#4c4459;font-size:.95rem;text-align:center;
+  }
+
+  /* spotify button on the music card */
+  .spotify-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    margin:auto auto 0;
+    background:#1db954;color:#fff;text-decoration:none;
+    font-family:'Sora',sans-serif;font-weight:600;font-size:.88rem;
+    padding:12px 22px;border-radius:999px;
+    box-shadow:0 8px 20px rgba(29,185,84,.35);
+    transition:transform .2s,filter .2s;
+  }
+  .spotify-btn:hover{transform:translateY(-2px);filter:brightness(1.08);}
+  .spotify-btn svg{flex:none;}
+  .music-note{
+    font-size:1.6rem;letter-spacing:.35em;margin-bottom:18px;
+    animation:bounceNotes 1.8s ease-in-out infinite;
+  }
+  @keyframes bounceNotes{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+  /* education / publication */
+  .edu{
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px 28px;margin-bottom:14px;border-left:6px solid var(--purple);
+  }
+  .edu:nth-of-type(2){border-left-color:var(--teal);}
+  .edu h3{font-size:1.05rem;}
+  .edu p{color:var(--muted);font-size:.92rem;}
+  .edu .when{color:var(--pink);font-weight:600;font-size:.9rem;white-space:nowrap;}
+  .pub{
+    background:linear-gradient(135deg,var(--yellow-soft),var(--pink-soft));
+    border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px;
+  }
+  .pub em{font-style:normal;font-weight:600;}
+  .pub p{color:var(--muted);font-size:.94rem;margin-top:6px;}
+
+  /* CTA */
+  .cta{
+    text-align:center;position:relative;overflow:hidden;
+    background:var(--ink);color:#fff;border-radius:28px;
+    padding:70px 36px;margin:70px 0;
+  }
+  .cta::before,.cta::after{
+    content:"";position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;
+  }
+  .cta::before{width:260px;height:260px;background:var(--purple);top:-90px;left:-70px;}
+  .cta::after{width:260px;height:260px;background:var(--pink);bottom:-100px;right:-70px;}
+  .cta *{position:relative;z-index:1;}
+  .cta h2{margin-bottom:14px;}
+  .cta h2 em{font-style:normal;background:linear-gradient(90deg,#c4b5fd,#f9a8d4,#fdba74);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .cta p{color:#b5aec6;max-width:520px;margin:0 auto 30px;}
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:34px 0 48px;text-align:center;color:var(--muted);font-size:.88rem;
+  }
+  .socials{display:flex;justify-content:center;gap:22px;margin-bottom:14px;}
+  .socials a{text-decoration:none;font-weight:600;font-size:.9rem;}
+  .socials a:hover{color:var(--pink);}
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.in{opacity:1;transform:none;}
+
+  @media(max-width:760px){
+    .nav-links{display:none;}
+    header{grid-template-columns:1fr;padding:56px 0 50px;}
+    .photo-frame{justify-self:center;order:-1;width:230px;height:280px;}
+    .job{grid-template-columns:1fr;gap:8px;}
+    .skill-groups{grid-template-columns:1fr;}
+    .hobbies{grid-template-columns:1fr;}
+    .fact-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#top">Reethu<span>✦</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#extracurriculars">Leadership</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#hobbies">Hobbies</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap" id="top">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="blob blob-4"></div>
+
+  <!-- ================= HERO ================= -->
+  <header>
+    <div>
+      <div class="hello"><span class="wave">👋</span> Hi there, I'm Reethu Karna!</div>
+      <h1>Turning <span class="g">data</span> into decisions &amp; <span class="g">campaigns</span> into results.</h1>
+      <p class="intro">
+        Data and Marketing Analyst with 3 years of experience across marketing analytics,
+        data quality, business intelligence, and process improvement. I build dashboards,
+        automate reporting pipelines, and translate complex data into clear insights for
+        leadership and clients.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="mailto:karnanreethu@gmail.com">✦ Get in touch</a>
+        <a class="btn btn-ghost" href="https://linkedin.com/in/reethu-karna" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+      <div class="meta-row">
+        <span>📍 Syracuse, NY</span><span class="dot">✦</span>
+        <a href="tel:+13153740076">(315) 374-0076</a><span class="dot">✦</span>
+        <a href="mailto:karnanreethu@gmail.com">karnanreethu@gmail.com</a>
+      </div>
+    </div>
+
+    <!-- To add your photo: save it as "profile.jpg" in the same folder as this file -->
+    <div class="photo-frame">
+      <img src="profile.jpg" alt="Reethu Karna"
+           onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'photo-placeholder',innerHTML:'<b>RK</b><small>Add your photo:<br>save it as <b>profile.jpg</b><br>in this folder ✨</small>'}))">
+    </div>
+  </header>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about" class="reveal">
+    <p class="kicker">About</p>
+    <h2>A little bit <span class="underline">about me</span></h2>
+    <p class="intro" style="margin-bottom:30px;">
+      I'm experienced with <strong>Power BI, Tableau, SQL, Python, and A/B testing</strong> —
+      and I love measuring campaign performance and finding the story hidden in the numbers.
+      I'm actively seeking an analytics role where data-driven insights shape marketing
+      strategy and client outcomes.
+    </p>
+    <div class="stats">
+      <div class="stat"><b>3+</b><span>years of analytics experience</span></div>
+      <div class="stat"><b>1M+</b><span>daily records validated via ETL pipelines</span></div>
+      <div class="stat"><b>40%</b><span>manual workload reduced through automation</span></div>
+      <div class="stat"><b>35%</b><span>reach boost from A/B testing initiatives</span></div>
+    </div>
+  </section>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section id="experience" class="reveal">
+    <p class="kicker">Experience</p>
+    <h2>Where I've <span class="underline">worked</span></h2>
+
+    <div class="job">
+      <div class="job-when c-purple">Aug 2024 – May 2026</div>
+      <div>
+        <h3>Data Quality Analyst</h3>
+        <span class="org org-purple">Syracuse University · Syracuse, NY</span>
+        <ul class="li-purple">
+          <li>Built and optimized ETL pipelines using SQL and Python to integrate and validate 1M+ daily records from diverse sources, improving data reliability for KPI dashboards used by senior leadership.</li>
+          <li>Streamlined anomaly detection and data QA processes with Python-based automation, decreasing manual workload by 40% and ensuring real-time data integrity across operational systems.</li>
+          <li>Architected and maintained enterprise-level Power BI dashboards to surface insights on revenue and retention trends, enabling 30% faster decision-making by Product and Marketing stakeholders.</li>
+          <li>Applied advanced data modeling to enhance schema design and improve query efficiency; acted as analytics liaison in Agile teams, influencing sprint priorities and driving cross-functional alignment on performance metrics and data definitions.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-when c-pink">Aug 2025 – Dec 2025</div>
+      <div>
+        <h3>Process Improvement Analyst Intern</h3>
+        <span class="org org-pink">JMA Wireless · Liverpool, NY</span>
+        <ul class="li-pink">
+          <li>Led a Lean Six Sigma DMAIC project identifying a 47.75% drop in first-pass yield generating $259K in annual costs; used Pareto and Fishbone analysis to trace 66% of defects to root causes and implemented visual management controls that restored yield to target.</li>
+          <li>Built KPI baselines and performance scorecards from operational data; presented statistical findings and corrective action recommendations directly to the VP of Global Operations and Director of Production.</li>
+          <li>Established a PDCA audit framework sustaining all improvements with zero regression through end of engagement.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-when c-orange">Jul 2024 – Dec 2024</div>
+      <div>
+        <h3>Content Strategy &amp; Marketing Analyst</h3>
+        <span class="org org-orange">Syracuse University · Syracuse, NY</span>
+        <ul class="li-orange">
+          <li>Drove end-to-end social media marketing efforts by developing high-impact content strategies and performance dashboards for Instagram and Facebook campaigns tracking CTR, CPA, and ROAS across organic and paid channels.</li>
+          <li>Built automated reporting pipelines using SQL and Power BI to streamline performance tracking and reduce manual reporting time across campaigns.</li>
+          <li>Led social A/B testing initiatives to optimize content formats, posting schedules, and audience targeting — boosting reach by 35% and directly improving audience engagement and conversion outcomes.</li>
+          <li>Collaborated cross-functionally with creative and strategy teams to translate campaign data into actionable recommendations, informing content calendar decisions based on engagement trend analysis.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-when c-teal">Mar 2023 – Sep 2023</div>
+      <div>
+        <h3>Business Analyst Intern</h3>
+        <span class="org org-teal">Mayvel (prev. Shlok Labs) · Coimbatore, India</span>
+        <ul class="li-teal">
+          <li>Four departments were pulling data from different sources with no shared view of performance, making it hard to track KPIs or meet delivery deadlines.</li>
+          <li>Worked with 5 stakeholders to gather requirements, built SQL-based ETL pipelines consolidating 60K+ records, and designed 4 Power BI dashboards tracking 5 KPIs; ran weekly standups to keep teams aligned across departments.</li>
+          <li>Data consistency improved by 26%, reporting got 20% faster, delivery timelines reduced by 12%, and project completion time dropped by 10%.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section id="skills" class="reveal">
+    <p class="kicker">Skills</p>
+    <h2>What I <span class="underline">work with</span></h2>
+    <div class="skill-groups">
+      <div class="skill-card t-pink">
+        <h3>📈 Marketing Analytics</h3>
+        <div class="tags">
+          <span class="tag">Campaign Performance</span><span class="tag">CTR</span>
+          <span class="tag">CPA</span><span class="tag">ROAS</span>
+          <span class="tag">A/B Testing</span><span class="tag">Audience Segmentation</span>
+          <span class="tag">Engagement Trends</span><span class="tag">Content Performance</span>
+          <span class="tag">Conversion Optimization</span><span class="tag">Social Media Analytics</span>
+        </div>
+      </div>
+      <div class="skill-card t-purple">
+        <h3>🛠️ Data &amp; Reporting</h3>
+        <div class="tags">
+          <span class="tag">Power BI</span><span class="tag">Tableau</span>
+          <span class="tag">SQL</span><span class="tag">Python</span><span class="tag">R</span>
+          <span class="tag">Excel (Advanced, VBA)</span><span class="tag">ETL Pipelines</span>
+          <span class="tag">Real-Time Dashboards</span><span class="tag">Automated Reporting</span>
+          <span class="tag">Anomaly Detection</span><span class="tag">Data Quality &amp; Validation</span>
+        </div>
+      </div>
+      <div class="skill-card t-teal">
+        <h3>🌐 Web &amp; Digital Analytics</h3>
+        <div class="tags">
+          <span class="tag">Google Analytics</span><span class="tag">Performance Tracking</span>
+          <span class="tag">KPI Reporting</span><span class="tag">Measurement Frameworks</span>
+          <span class="tag">Data Flow Diagrams</span><span class="tag">Metadata Management</span>
+          <span class="tag">Data Governance</span>
+        </div>
+      </div>
+      <div class="skill-card t-orange">
+        <h3>🤝 Business Analysis</h3>
+        <div class="tags">
+          <span class="tag">Requirements Gathering</span><span class="tag">Stakeholder Management</span>
+          <span class="tag">GAP Analysis</span><span class="tag">Process Documentation</span>
+          <span class="tag">UAT</span><span class="tag">BPMN</span>
+          <span class="tag">Agile (Scrum, Kanban)</span><span class="tag">JIRA</span>
+          <span class="tag">SharePoint</span>
+        </div>
+      </div>
+      <div class="skill-card t-yellow" style="grid-column:1/-1;">
+        <h3>⚙️ Process Improvement</h3>
+        <div class="tags">
+          <span class="tag">Lean Six Sigma Green Belt</span><span class="tag">DMAIC</span>
+          <span class="tag">Root Cause Analysis</span><span class="tag">Kaizen</span>
+          <span class="tag">Workflow Optimization</span><span class="tag">Visual Management</span>
+          <span class="tag">Standard Operating Procedures</span><span class="tag">PDCA</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXTRACURRICULARS ================= -->
+  <section id="extracurriculars" class="reveal">
+    <p class="kicker">Extracurriculars</p>
+    <h2>Leadership beyond <span class="underline">the desk</span></h2>
+
+    <div class="job">
+      <div class="job-when c-purple">Sep 2022 – Sep 2023</div>
+      <div>
+        <h3>Project Management Team Lead</h3>
+        <span class="org org-purple">Google Developer Student Clubs, SREC · India</span>
+        <ul class="li-purple">
+          <li>Supervised a team of 10 members, ensuring timely completion of complex technical projects ahead of schedule and under budget.</li>
+          <li>Developed and implemented project lifecycle management processes, increasing task tracking efficiency by 25% and minimizing scope creep.</li>
+          <li>Coordinated technical and non-technical team members, fostering collaboration and clear communication so that 100% of project requirements were met.</li>
+          <li>Gained hands-on experience in Agile project management, using JIRA and Asana to monitor progress and resolve bottlenecks swiftly.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-when c-pink">Jun 2022 – Jun 2023</div>
+      <div>
+        <h3>City Project Manager — Fundraising</h3>
+        <span class="org org-pink">Make A Difference · Coimbatore, India</span>
+        <ul class="li-pink">
+          <li>Led a team of 200+ volunteers, successfully reaching Coimbatore's fundraising target of ₹5 lakh through strategic crowdfunding and event management.</li>
+          <li>Organized and managed multiple fundraising campaigns, both in-person and virtual, driving community engagement and expanding the donor base.</li>
+          <li>Developed and maintained corporate partnerships, identifying new opportunities and securing additional funding sources.</li>
+          <li>Built and led a motivated volunteer network through recruitment, training, and effective delegation across all fundraising activities.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-when c-teal">Jan 2022 – Mar 2022</div>
+      <div>
+        <h3>Public Relations Intern</h3>
+        <span class="org org-teal">Hope Organisation · Coimbatore, India</span>
+        <ul class="li-teal">
+          <li>Managed communications budgets and special events, including sponsorships and other supported activities, to gain public attention through the media.</li>
+          <li>Drafted speeches for company executives and arranged interviews and other media contact on their behalf.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EDUCATION ================= -->
+  <section id="education" class="reveal">
+    <p class="kicker">Education &amp; Publication</p>
+    <h2>Where I <span class="underline">studied</span></h2>
+
+    <div class="edu">
+      <div>
+        <h3>M.S. Information Systems</h3>
+        <p>Syracuse University · Syracuse, NY</p>
+      </div>
+      <span class="when">May 2026</span>
+    </div>
+    <div class="edu">
+      <div>
+        <h3>B.Tech Artificial Intelligence &amp; Data Science</h3>
+        <p>Anna University · Chennai, India</p>
+      </div>
+      <span class="when">May 2024</span>
+    </div>
+
+    <div class="pub" style="margin-top:26px;">
+      <em>📄 “Text Summarisation for News Articles”</em>
+      <p>4th International Conference on Electronics and Sustainable Communication Systems (ICESC-2023), Hindusthan Institute of Technology, Coimbatore, India.</p>
+    </div>
+  </section>
+
+  <!-- ================= HOBBIES ================= -->
+  <section id="hobbies" class="reveal">
+    <p class="kicker">Beyond Work</p>
+    <h2>When I'm not <span class="underline">crunching numbers</span></h2>
+    <div class="hobbies">
+
+      <div class="hobby">
+        <span class="emoji">💃</span>
+        <h3>Dancing</h3>
+        <p>Movement is my favorite way to tell a story — no dashboard required.</p>
+        <!-- Save your two dance photos as dance1.jpg and dance2.jpg in this folder -->
+        <div class="hobby-pics">
+          <div class="pic"><img src="dance1.jpg" alt="Reethu dancing"
+            onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'pic-ph',innerHTML:'<b>💃</b>add<br><b>dance1.jpg</b>'}))"></div>
+          <div class="pic"><img src="dance2.jpg" alt="Reethu dancing"
+            onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'pic-ph',innerHTML:'<b>✨</b>add<br><b>dance2.jpg</b>'}))"></div>
+        </div>
+      </div>
+
+      <div class="hobby">
+        <span class="emoji">🎧</span>
+        <h3>Good Music</h3>
+        <p>Always on the hunt for the perfect playlist — analysis pairs well with a good beat.</p>
+        <div class="music-note">♪ ♫ ♪</div>
+        <!-- Replace the href below with your Spotify playlist link -->
+        <a class="spotify-btn" href="https://open.spotify.com/user/1v0fsmx25i6dd3m7r2oj9mggm?si=ugeBOAg3SgKy1Q3b2HlrZQ" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.5 17.3a.75.75 0 0 1-1.03.25c-2.82-1.72-6.37-2.11-10.55-1.16a.75.75 0 1 1-.33-1.46c4.57-1.05 8.5-.6 11.66 1.34.36.22.47.68.25 1.03zm1.47-3.27a.94.94 0 0 1-1.29.31c-3.23-1.98-8.15-2.56-11.97-1.4a.94.94 0 1 1-.55-1.79c4.37-1.33 9.8-.68 13.5 1.6.44.27.58.85.31 1.28zm.13-3.4C15.24 8.33 8.85 8.12 5.15 9.24a1.13 1.13 0 1 1-.65-2.15c4.25-1.29 11.32-1.04 15.78 1.6a1.13 1.13 0 0 1-1.18 1.94z"/></svg>
+          Vibe with me on Spotify
+        </a>
+      </div>
+
+      <div class="hobby">
+        <span class="emoji">📸</span>
+        <h3>Photography</h3>
+        <p>Capturing moments and framing stories — visual insights of a different kind.</p>
+        <!-- Save your two favorite shots as photo1.jpg and photo2.jpg in this folder -->
+        <div class="hobby-pics">
+          <div class="pic"><img src="photo1.jpg" alt="Photography by Reethu"
+            onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'pic-ph',innerHTML:'<b>📸</b>add<br><b>photo1.jpg</b>'}))"></div>
+          <div class="pic"><img src="photo2.jpg" alt="Photography by Reethu"
+            onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'pic-ph',innerHTML:'<b>🌅</b>add<br><b>photo2.jpg</b>'}))"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- A little more about me -->
+    <div class="funfacts">
+      <h3 style="font-size:1.3rem;margin-bottom:10px;">A little more <span style="background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;">about me</span></h3>
+      <p class="lead">Outside of pixels, projects, and problem-solving, I'm a pretty curious human with a few fun sides to me.</p>
+      <div class="fact-grid">
+        <div class="fact">
+          <span class="f-emoji">🎤</span>
+          <div>
+            <h4>Amateur singer</h4>
+            <p>At least, that's what I call myself. My friends strongly disagree and insist I'm actually a very good singer. I'll let you be the judge.</p>
+          </div>
+        </div>
+        <div class="fact">
+          <span class="f-emoji">🐶</span>
+          <div>
+            <h4>Dog person, forever</h4>
+            <p>Proud pet lover with a Rottweiler back home who probably deserves his own spot on this portfolio.</p>
+          </div>
+        </div>
+        <div class="fact">
+          <span class="f-emoji">🤝</span>
+          <div>
+            <h4>I love giving back</h4>
+            <p>Whenever I get the chance, I enjoy working with nonprofits and contributing my time to causes that matter.</p>
+          </div>
+        </div>
+        <div class="fact">
+          <span class="f-emoji">🎬</span>
+          <div>
+            <h4>Documentaries &amp; thrillers</h4>
+            <p>Give me a good true-crime documentary, an unsolved mystery, or a plot-twist-heavy movie, and you have my full attention.</p>
+          </div>
+        </div>
+      </div>
+      <p class="fun-outro">Basically: I like creating things, learning things, helping people, singing when nobody asked me to, and occasionally trying to figure out who actually did it. 🕵️‍♀️</p>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <div class="cta reveal" id="contact">
+    <h2>Let's connect &amp; create something <em>extraordinary</em> together</h2>
+    <p>Have a project in mind, an analytics role to fill, or just want to talk data? My inbox is always open.</p>
+    <a class="btn btn-primary" href="mailto:karnanreethu@gmail.com">karnanreethu@gmail.com</a>
+  </div>
+
+</div>
+
+<footer>
+  <div class="socials">
+    <a href="https://linkedin.com/in/reethu-karna" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:karnanreethu@gmail.com">Email</a>
+    <a href="tel:+13153740076">Phone</a>
+  </div>
+  © 2026 Reethu Karna · Designed with ✦ in Syracuse, NY
+</footer>
+
+<script>
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:0.08});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
